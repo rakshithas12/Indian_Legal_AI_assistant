@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Legal AI Assistant - Hackathon Demo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .disclaimer {
+            background: #fef3c7;
+            border: 1px solid #fbbf24;
+            border-radius: 8px;
+            padding: 12px;
+            margin: 16px 0;
+            color: #92400e;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .disclaimer-title {
+            color: #dc2626;
+            font-weight: bold;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+        .disclaimer-icon {
+            margin-right: 8px;
+            color: #f59e0b;
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .loading {
+            display: none;
+        }
+        .response-area {
+            display: none;
+        }
+        .voice-recording {
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="gradient-bg text-white shadow-lg">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-balance-scale text-3xl"></i>
+                    <div>
+                        <h1 class="text-2xl font-bold">Indian Legal AI Assistant</h1>
+                        <p class="text-sm opacity-90">Hackathon Demo - Making Indian Law Accessible</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <!-- Language Selector -->
+                    <select id="languageSelector" class="bg-white/20 text-white px-3 py-1 rounded-full text-sm border border-white/30">
+                        <option value="en">English</option>
+                        <option value="hi">हिन्दी (Hindi)</option>
+                        <option value="bn">বাংলা (Bengali)</option>
+                        <option value="ta">தமிழ் (Tamil)</option>
+                        <option value="te">తెలుగు (Telugu)</option>
+                        <option value="mr">मराठी (Marathi)</option>
+                        <option value="gu">ગુજરાતી (Gujarati)</option>
+                        <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                        <option value="ml">മലയാളം (Malayalam)</option>
+                        <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+                    </select>
+                    <span class="bg-white/20 px-3 py-1 rounded-full text-sm">
+                        <i class="fas fa-circle text-green-400 text-xs mr-2"></i>
+                        Online
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Mode Selection -->
+        <div class="text-center mb-8">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Choose Your Legal Service</h2>
+            <p class="text-gray-600">Select a mode below to get started with Indian legal assistance</p>
+        </div>
+
+        <!-- Mode Cards -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <!-- Legal Advice Card -->
+            <div class="bg-white rounded-lg shadow-md card-hover cursor-pointer" onclick="selectMode('legal_advice')">
+                <div class="p-6 text-center">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-gavel text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Legal Advice</h3>
+                    <p class="text-gray-600 text-sm">Get practical guidance on legal issues</p>
+                </div>
+            </div>
+
+            <!-- IPC Predictor Card -->
+            <div class="bg-white rounded-lg shadow-md card-hover cursor-pointer" onclick="selectMode('ipc_predictor')">
+                <div class="p-6 text-center">
+                    <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-search text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">IPC Predictor</h3>
+                    <p class="text-gray-600 text-sm">Find relevant IPC sections from facts</p>
+                </div>
+            </div>
+
+            <!-- Judgment Summarizer Card -->
+            <div class="bg-white rounded-lg shadow-md card-hover cursor-pointer" onclick="selectMode('judgment_summarizer')">
+                <div class="p-6 text-center">
+                    <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-file-alt text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Judgment Summary</h3>
+                    <p class="text-gray-600 text-sm">Simplify complex court judgments</p>
+                </div>
+            </div>
+
+            <!-- Document Simplifier Card -->
+            <div class="bg-white rounded-lg shadow-md card-hover cursor-pointer" onclick="selectMode('document_simplifier')">
+                <div class="p-6 text-center">
+                    <div class="bg-orange-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-file-contract text-orange-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Document Helper</h3>
+                    <p class="text-gray-600 text-sm">Convert legal documents to plain English</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div id="inputArea" class="bg-white rounded-lg shadow-md p-6 mb-6" style="display: none;">
+            <h3 id="modeTitle" class="text-xl font-semibold mb-4"></h3>
+            
+            <!-- Legal Advice Input -->
+            <div id="legal_advice_input" class="input-section" style="display: none;">
+                <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-4">
+                    <p class="text-sm text-yellow-800"><i class="fas fa-info-circle mr-2"></i><strong>AI Disclaimer:</strong> This is AI assistance, not legal advice. Consult qualified lawyers for official matters.</p>
+                </div>
+                <label class="block text-gray-700 mb-2">Describe your legal issue:</label>
+                <div class="flex gap-2 mb-2">
+                    <button id="voiceInputBtn" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition">
+                        <i class="fas fa-microphone mr-2"></i>
+                        <span id="voiceBtnText">Start Voice Input</span>
+                    </button>
+                    <button id="clearVoiceBtn" class="bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600 transition" style="display: none;">
+                        <i class="fas fa-times mr-2"></i>
+                        Clear
+                    </button>
+                </div>
+                <textarea id="legalIssue" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" rows="4" placeholder="E.g., My landlord is not returning my security deposit..."></textarea>
+                
+                <!-- Result Language Selection -->
+                <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mt-4">
+                    <label class="block text-gray-700 mb-2 font-semibold">
+                        <i class="fas fa-language mr-2"></i>Advice Language:
+                    </label>
+                    <select id="resultLanguageSelector_legal" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                        <option value="en">English</option>
+                        <option value="hi">हिन्दी (Hindi)</option>
+                        <option value="bn">বাংলা (Bengali)</option>
+                        <option value="ta">தமிழ் (Tamil)</option>
+                        <option value="te">తెలుగు (Telugu)</option>
+                        <option value="mr">मराठी (Marathi)</option>
+                        <option value="gu">ગુજરાતી (Gujarati)</option>
+                        <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                        <option value="ml">മലയാളം (Malayalam)</option>
+                        <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+                        <option value="ur">اردو (Urdu)</option>
+                    </select>
+                    <p class="text-sm text-gray-600 mt-2">Legal advice will be provided in your selected language</p>
+                </div>
+            </div>
+
+            <!-- IPC Predictor Input -->
+            <div id="ipc_predictor_input" class="input-section" style="display: none;">
+                <div class="bg-green-50 border border-green-200 rounded-lg p-4 mb-4">
+                    <p class="text-sm text-green-800"><i class="fas fa-info-circle mr-2"></i><strong>AI Disclaimer:</strong> AI predictions are for reference only. Consult legal experts for accurate IPC section identification.</p>
+                </div>
+                <label class="block text-gray-700 mb-2">Describe the facts of the crime:</label>
+                <div class="flex gap-2 mb-2">
+                    <button id="voiceInputBtn_ipc" class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 transition">
+                        <i class="fas fa-microphone mr-2"></i>
+                        <span id="voiceBtnText_ipc">Start Voice Input</span>
+                    </button>
+                    <button id="clearVoiceBtn_ipc" class="bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600 transition" style="display: none;">
+                        <i class="fas fa-times mr-2"></i>
+                        Clear
+                    </button>
+                </div>
+                <textarea id="crimeFacts" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent" rows="4" placeholder="E.g., Someone stole my wallet from my pocket..."></textarea>
+                
+                <!-- Result Language Selection -->
+                <div class="bg-green-50 border border-green-200 rounded-lg p-4 mt-4">
+                    <label class="block text-gray-700 mb-2 font-semibold">
+                        <i class="fas fa-language mr-2"></i>IPC Analysis Language:
+                    </label>
+                    <select id="resultLanguageSelector_ipc" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500">
+                        <option value="en">English</option>
+                        <option value="hi">हिन्दी (Hindi)</option>
+                        <option value="bn">বাংলা (Bengali)</option>
+                        <option value="ta">தமிழ் (Tamil)</option>
+                        <option value="te">తెలుగు (Telugu)</option>
+                        <option value="mr">मराठी (Marathi)</option>
+                        <option value="gu">ગુજરાતી (Gujarati)</option>
+                        <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                        <option value="ml">മലയാളം (Malayalam)</option>
+                        <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+                        <option value="ur">اردو (Urdu)</option>
+                    </select>
+                    <p class="text-sm text-gray-600 mt-2">IPC sections and analysis will be provided in your selected language</p>
+                </div>
+            </div>
+
+            <!-- Judgment Summarizer Input -->
+            <div id="judgment_summarizer_input" class="input-section" style="display: none;">
+                <div class="bg-purple-50 border border-purple-200 rounded-lg p-4 mb-4">
+                    <p class="text-sm text-purple-800"><i class="fas fa-info-circle mr-2"></i><strong>AI Disclaimer:</strong> AI summaries are for understanding only. Court judgments require professional legal interpretation.</p>
+                </div>
+                <label class="block text-gray-700 mb-2">Paste court judgment text:</label>
+                <div class="flex gap-2 mb-2">
+                    <button id="voiceInputBtn_judgment" class="bg-purple-500 text-white px-4 py-2 rounded-lg hover:bg-purple-600 transition">
+                        <i class="fas fa-microphone mr-2"></i>
+                        <span id="voiceBtnText_judgment">Start Voice Input</span>
+                    </button>
+                    <button id="clearVoiceBtn_judgment" class="bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600 transition" style="display: none;">
+                        <i class="fas fa-times mr-2"></i>
+                        Clear
+                    </button>
+                </div>
+                <textarea id="judgmentText" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" rows="6" placeholder="Paste the complete judgment text here..."></textarea>
+                
+                <!-- Result Language Selection -->
+                <div class="bg-purple-50 border border-purple-200 rounded-lg p-4 mt-4">
+                    <label class="block text-gray-700 mb-2 font-semibold">
+                        <i class="fas fa-language mr-2"></i>Summary Language:
+                    </label>
+                    <select id="resultLanguageSelector_judgment" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500">
+                        <option value="en">English</option>
+                        <option value="hi">हिन्दी (Hindi)</option>
+                        <option value="bn">বাংলা (Bengali)</option>
+                        <option value="ta">தமிழ் (Tamil)</option>
+                        <option value="te">తెలుగు (Telugu)</option>
+                        <option value="mr">मराठी (Marathi)</option>
+                        <option value="gu">ગુજરાતી (Gujarati)</option>
+                        <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                        <option value="ml">മലയാളം (Malayalam)</option>
+                        <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+                        <option value="ur">اردو (Urdu)</option>
+                    </select>
+                    <p class="text-sm text-gray-600 mt-2">Judgment summary will be provided in your selected language</p>
+                </div>
+            </div>
+
+            <!-- Document Simplifier Input -->
+            <div id="document_simplifier_input" class="input-section" style="display: none;">
+                <div class="bg-orange-50 border border-orange-200 rounded-lg p-4 mb-4">
+                    <p class="text-sm text-orange-800"><i class="fas fa-info-circle mr-2"></i><strong>AI Disclaimer:</strong> Document analysis is AI-generated. Verify with legal professionals for official use.</p>
+                </div>
+                <label class="block text-gray-700 mb-2">Choose input method:</label>
+                <div class="flex space-x-4 mb-4">
+                    <button onclick="showFileUpload()" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600">
+                        <i class="fas fa-upload mr-2"></i>Upload File
+                    </button>
+                    <button onclick="showTextInput()" class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600">
+                        <i class="fas fa-keyboard mr-2"></i>Paste Text
+                    </button>
+                </div>
+                
+                <!-- Result Language Selection -->
+                <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-4">
+                    <label class="block text-gray-700 mb-2 font-semibold">
+                        <i class="fas fa-language mr-2"></i>Analysis Result Language:
+                    </label>
+                    <select id="resultLanguageSelector" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500">
+                        <option value="en">English</option>
+                        <option value="hi">हिन्दी (Hindi)</option>
+                        <option value="bn">বাংলা (Bengali)</option>
+                        <option value="ta">தமிழ் (Tamil)</option>
+                        <option value="te">తెలుగు (Telugu)</option>
+                        <option value="mr">मराठी (Marathi)</option>
+                        <option value="gu">ગુજરાતી (Gujarati)</option>
+                        <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                        <option value="ml">മലയാളം (Malayalam)</option>
+                        <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+                        <option value="ur">اردو (Urdu)</option>
+                    </select>
+                    <p class="text-sm text-gray-600 mt-2">Document will be analyzed and explained in your selected language</p>
+                </div>
+                
+                <!-- File Upload -->
+                <div id="fileUploadArea" style="display: none;">
+                    <input type="file" id="documentFile" accept=".txt,.pdf,.docx,.doc" class="w-full p-3 border border-gray-300 rounded-lg" onchange="convertFileToText()">
+                    <p class="text-sm text-gray-500 mt-2">Supported: PDF, DOCX, TXT (Max 16MB) - File will be automatically converted to text</p>
+                    <div id="conversionStatus" class="mt-2 text-sm text-blue-600" style="display: none;">
+                        <i class="fas fa-spinner fa-spin mr-2"></i>Converting file to text...
+                    </div>
+                </div>
+                
+                <!-- Text Input -->
+                <div id="textInputArea" style="display: none;">
+                    <div class="flex gap-2 mb-2">
+                        <button id="voiceInputBtn_document" class="bg-orange-500 text-white px-4 py-2 rounded-lg hover:bg-orange-600 transition">
+                            <i class="fas fa-microphone mr-2"></i>
+                            <span id="voiceBtnText_document">Start Voice Input</span>
+                        </button>
+                        <button id="clearVoiceBtn_document" class="bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600 transition" style="display: none;">
+                            <i class="fas fa-times mr-2"></i>
+                            Clear
+                        </button>
+                    </div>
+                    <textarea id="documentText" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent" rows="6" placeholder="Paste your legal document text here..."></textarea>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex space-x-4 mt-6">
+                <button onclick="submitRequest()" class="bg-indigo-600 text-white px-6 py-3 rounded-lg hover:bg-indigo-700 font-semibold">
+                    <i class="fas fa-paper-plane mr-2"></i>Get Analysis
+                </button>
+                <button onclick="resetForm()" class="bg-gray-500 text-white px-6 py-3 rounded-lg hover:bg-gray-600 font-semibold">
+                    <i class="fas fa-redo mr-2"></i>Reset
+                </button>
+            </div>
+        </div>
+
+        <!-- Loading Indicator -->
+        <div id="loading" class="loading bg-white rounded-lg shadow-md p-8 text-center">
+            <div class="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
+            <p class="mt-4 text-gray-600">Analyzing your request...</p>
+        </div>
+
+        <!-- Response Area -->
+        <div id="responseArea" class="response-area bg-white rounded-lg shadow-md p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-semibold">Legal Analysis Result</h3>
+                <div class="flex space-x-2">
+                    <button onclick="copyResponse()" class="bg-gray-100 text-gray-700 px-3 py-1 rounded hover:bg-gray-200">
+                        <i class="fas fa-copy mr-1"></i>Copy
+                    </button>
+                    <button onclick="speakResponse()" class="bg-blue-100 text-blue-700 px-3 py-1 rounded hover:bg-blue-200">
+                        <i class="fas fa-volume-up mr-1"></i>Speak
+                    </button>
+                </div>
+            </div>
+            <div id="responseContent" class="prose max-w-none"></div>
+            <div id="additionalInfo" class="mt-4"></div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-6 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <p class="mb-2">🇮🇳 Indian Legal AI Assistant - Hackathon Demo</p>
+            <p class="text-sm text-gray-400">Making Indian Law Accessible to Everyone</p>
+        </div>
+    <!-- Footer Disclaimer -->
+    <footer class="bg-gray-900 text-white p-6 mt-8">
+        <div class="container mx-auto max-w-4xl">
+            <div class="bg-red-800 border border-red-600 rounded-lg p-4 mb-4">
+                <h4 class="text-lg font-bold mb-3 text-red-200">
+                    <i class="fas fa-exclamation-triangle mr-2"></i>
+                    ⚠️ IMPORTANT LEGAL DISCLAIMER
+                </h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                    <div class="space-y-2">
+                        <h5 class="font-semibold text-red-200 mb-2">🔒 AI Limitations</h5>
+                        <ul class="space-y-1 text-gray-300">
+                            <li>• AI responses may be 70-90% accurate</li>
+                            <li>• Not a substitute for professional legal advice</li>
+                            <li>• Cannot establish lawyer-client relationship</li>
+                            <li>• May not cover all legal scenarios</li>
+                        </ul>
+                    </div>
+                    <div class="space-y-2">
+                        <h5 class="font-semibold text-red-200 mb-2">⚖️ Legal Guidance</h5>
+                        <ul class="space-y-1 text-gray-300">
+                            <li>• Always consult qualified legal professionals</li>
+                            <li>• Verify information with official sources</li>
+                            <li>• Laws vary by state and jurisdiction</li>
+                            <li>• Information may become outdated over time</li>
+                        </ul>
+                    </div>
+                    <div class="space-y-2">
+                        <h5 class="font-semibold text-red-200 mb-2">🛡️ Safety & Privacy</h5>
+                        <ul class="space-y-1 text-gray-300">
+                            <li>• Do not share sensitive personal information</li>
+                            <li>• Use secure networks for legal matters</li>
+                            <li>• For emergencies, contact local authorities immediately</li>
+                            <li>• This is a demo project, not official legal service</li>
+                        </ul>
+                    </div>
+                    <div class="space-y-2">
+                        <h5 class="font-semibold text-red-200 mb-2">📞 Contact & Support</h5>
+                        <ul class="space-y-1 text-gray-300">
+                            <li>• For legal emergencies: Call 112 (Police)</li>
+                            <li>• Legal aid services: Available across India</li>
+                            <li>• Bar council associations: For qualified lawyers</li>
+                            <li>• This system is for educational purposes only</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-6 pt-4 border-t border-gray-700">
+                    <p class="text-sm text-gray-400">
+                        <strong>© 2024 Indian Legal AI Assistant - Hackathon Demo</strong> | 
+                        <span class="text-yellow-300">For Educational Purposes Only</span> | 
+                        <span class="text-green-300">Not Official Legal Advice</span>
+                    </p>
+                    <p class="text-xs text-gray-500 mt-2">
+                        This AI system is designed for educational and demonstration purposes only. 
+                        The accuracy of AI-generated content cannot be guaranteed and should not be relied upon for legal decisions. 
+                        Always consult qualified legal professionals for official matters.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let currentMode = '';
+        let recognition = null;
+        let isRecording = false;
+
+        // Initialize speech recognition
+        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            recognition = new SpeechRecognition();
+            recognition.continuous = false;  // Changed to false for better control
+            recognition.interimResults = true;
+            recognition.maxAlternatives = 1;  // Reduce alternatives for better accuracy
+            recognition.lang = 'en-US';
+
+            recognition.onresult = function(event) {
+                let finalTranscript = '';
+                let interimTranscript = '';
+
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    const transcript = event.results[i][0].transcript;
+                    if (event.results[i].isFinal) {
+                        finalTranscript += transcript + ' ';
+                    } else {
+                        interimTranscript += transcript;
+                    }
+                }
+
+                // Update the appropriate textarea
+                const textareaId = getActiveTextarea();
+                const textarea = document.getElementById(textareaId);
+                if (textarea) {
+                    if (finalTranscript) {
+                        textarea.value += finalTranscript;
+                    }
+                }
+            };
+
+            recognition.onerror = function(event) {
+                console.error('Speech recognition error:', event.error);
+                stopRecording();
+                
+                let errorMessage = 'Speech recognition error: ' + event.error;
+                
+                // Provide user-friendly error messages
+                switch(event.error) {
+                    case 'network':
+                        errorMessage = 'Network error: Please check your internet connection and try again.';
+                        break;
+                    case 'no-speech':
+                        errorMessage = 'No speech detected: Please speak clearly and try again.';
+                        break;
+                    case 'audio-capture':
+                        errorMessage = 'Microphone error: Please check your microphone permissions.';
+                        break;
+                    case 'not-allowed':
+                        errorMessage = 'Microphone access denied: Please allow microphone access in your browser.';
+                        break;
+                    case 'service-not-allowed':
+                        errorMessage = 'Speech recognition service not available. Please try using Chrome or Edge.';
+                        break;
+                    default:
+                        errorMessage = 'Speech recognition error: ' + event.error + '. Please try again.';
+                }
+                
+                alert(errorMessage);
+            };
+
+            recognition.onend = function() {
+                console.log('Speech recognition ended');
+                stopRecording();
+            };
+            
+            recognition.onstart = function() {
+                console.log('Speech recognition started');
+            };
+            
+        } else {
+            console.warn('Speech recognition not supported');
+        }
+
+        function getActiveTextarea() {
+            switch(currentMode) {
+                case 'legal_advice': return 'legalIssue';
+                case 'ipc_predictor': return 'crimeFacts';
+                case 'judgment_summarizer': return 'judgmentText';
+                case 'document_simplifier': return 'documentText';
+                default: return null;
+            }
+        }
+
+        function startVoiceInput() {
+            if (!recognition) {
+                alert('Speech recognition is not supported in your browser. Please use Chrome or Edge.');
+                return;
+            }
+
+            if (isRecording) {
+                stopRecording();
+                return;
+            }
+
+            // Update language based on selector
+            const selectedLang = document.getElementById('languageSelector').value;
+            const langMap = {
+                'en': 'en-US',
+                'hi': 'hi-IN',
+                'bn': 'bn-IN',
+                'ta': 'ta-IN',
+                'te': 'te-IN',
+                'mr': 'mr-IN',
+                'gu': 'gu-IN',
+                'kn': 'kn-IN',
+                'ml': 'ml-IN',
+                'pa': 'pa-IN'
+            };
+            recognition.lang = langMap[selectedLang] || 'en-US';
+
+            try {
+                recognition.start();
+                isRecording = true;
+                
+                // Update UI for current mode
+                updateVoiceUI(true);
+                
+            } catch (error) {
+                console.error('Error starting recognition:', error);
+                alert('Error starting voice recognition: ' + error.message);
+            }
+        }
+
+        function updateVoiceUI(recording) {
+            let btn, btnText, clearBtn;
+            
+            // Get the correct button elements for current mode
+            if (currentMode === 'legal_advice') {
+                btn = document.getElementById('voiceInputBtn');
+                btnText = document.getElementById('voiceBtnText');
+                clearBtn = document.getElementById('clearVoiceBtn');
+            } else if (currentMode === 'ipc_predictor') {
+                btn = document.getElementById('voiceInputBtn_ipc');
+                btnText = document.getElementById('voiceBtnText_ipc');
+                clearBtn = document.getElementById('clearVoiceBtn_ipc');
+            } else if (currentMode === 'judgment_summarizer') {
+                btn = document.getElementById('voiceInputBtn_judgment');
+                btnText = document.getElementById('voiceBtnText_judgment');
+                clearBtn = document.getElementById('clearVoiceBtn_judgment');
+            } else if (currentMode === 'document_simplifier') {
+                btn = document.getElementById('voiceInputBtn_document');
+                btnText = document.getElementById('voiceBtnText_document');
+                clearBtn = document.getElementById('clearVoiceBtn_document');
+            }
+            
+            if (!btn || !btnText) return;
+            
+            if (recording) {
+                btn.classList.add('voice-recording', 'bg-red-500');
+                btn.classList.remove('bg-blue-500', 'bg-green-500', 'bg-purple-500', 'bg-orange-500');
+                btnText.textContent = 'Stop Recording';
+                if (clearBtn) clearBtn.style.display = 'inline-block';
+            } else {
+                btn.classList.remove('voice-recording', 'bg-red-500');
+                btnText.textContent = 'Start Voice Input';
+                if (clearBtn) clearBtn.style.display = 'none';
+                
+                // Restore original color based on mode
+                if (currentMode === 'legal_advice') {
+                    btn.classList.add('bg-blue-500');
+                } else if (currentMode === 'ipc_predictor') {
+                    btn.classList.add('bg-green-500');
+                } else if (currentMode === 'judgment_summarizer') {
+                    btn.classList.add('bg-purple-500');
+                } else if (currentMode === 'document_simplifier') {
+                    btn.classList.add('bg-orange-500');
+                }
+            }
+        }
+
+        function stopRecording() {
+            if (recognition && isRecording) {
+                try {
+                    recognition.stop();
+                } catch (error) {
+                    console.error('Error stopping recognition:', error);
+                }
+            }
+            
+            isRecording = false;
+            updateVoiceUI(false);
+        }
+
+        function clearVoiceInput() {
+            const textareaId = getActiveTextarea();
+            const textarea = document.getElementById(textareaId);
+            if (textarea) {
+                textarea.value = '';
+            }
+            
+            // Hide the clear button for current mode
+            let clearBtn;
+            if (currentMode === 'legal_advice') {
+                clearBtn = document.getElementById('clearVoiceBtn');
+            } else if (currentMode === 'ipc_predictor') {
+                clearBtn = document.getElementById('clearVoiceBtn_ipc');
+            } else if (currentMode === 'judgment_summarizer') {
+                clearBtn = document.getElementById('clearVoiceBtn_judgment');
+            } else if (currentMode === 'document_simplifier') {
+                clearBtn = document.getElementById('clearVoiceBtn_document');
+            }
+            
+            if (clearBtn) {
+                clearBtn.style.display = 'none';
+            }
+        }
+
+        // Language change handler
+        document.getElementById('languageSelector').addEventListener('change', function(e) {
+            if (isRecording) {
+                stopRecording();
+                alert('Please stop recording before changing language.');
+                e.target.value = recognition.lang.split('-')[0];
+            }
+        });
+
+        // Load voices when page loads
+        window.addEventListener('load', function() {
+            // Load speech synthesis voices
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.getVoices();
+                setTimeout(() => {
+                    window.speechSynthesis.getVoices();
+                }, 100);
+            }
+            
+            // Set up voice input buttons
+            const voiceButtons = [
+                { btn: 'voiceInputBtn', clear: 'clearVoiceBtn', mode: 'legal_advice' },
+                { btn: 'voiceInputBtn_ipc', clear: 'clearVoiceBtn_ipc', mode: 'ipc_predictor' },
+                { btn: 'voiceInputBtn_judgment', clear: 'clearVoiceBtn_judgment', mode: 'judgment_summarizer' },
+                { btn: 'voiceInputBtn_document', clear: 'clearVoiceBtn_document', mode: 'document_simplifier' }
+            ];
+            
+            voiceButtons.forEach(({ btn, clear, mode }) => {
+                const voiceBtn = document.getElementById(btn);
+                const clearBtn = document.getElementById(clear);
+                if (voiceBtn) voiceBtn.addEventListener('click', () => startVoiceInput(mode));
+                if (clearBtn) clearBtn.addEventListener('click', clearVoiceInput);
+            });
+        });
+
+        function convertFileToText() {
+            console.log('=== CONVERTING FILE TO TEXT ===');
+            const fileInput = document.getElementById('documentFile');
+            const conversionStatus = document.getElementById('conversionStatus');
+            
+            if (!fileInput || !fileInput.files || fileInput.files.length === 0) {
+                return;
+            }
+            
+            const file = fileInput.files[0];
+            console.log('Converting file:', file.name);
+            
+            // Show conversion status
+            conversionStatus.style.display = 'block';
+            
+            const formData = new FormData();
+            formData.append('file', file);
+            
+            fetch('/api/convert_file_to_text', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(result => {
+                console.log('Conversion result:', result);
+                conversionStatus.style.display = 'none';
+                
+                if (result.success) {
+                    // Switch to text input area
+                    showTextInput();
+                    
+                    // Fill the text area with extracted text
+                    const textArea = document.getElementById('documentText');
+                    if (textArea) {
+                        textArea.value = result.text;
+                        console.log('Text extracted and filled in textarea');
+                        
+                        // Show success message
+                        const successMsg = document.createElement('div');
+                        successMsg.className = 'bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mt-2';
+                        successMsg.innerHTML = `<i class="fas fa-check-circle mr-2"></i>File "${result.filename}" converted to text successfully!`;
+                        textArea.parentNode.insertBefore(successMsg, textArea.nextSibling);
+                        
+                        // Remove success message after 3 seconds
+                        setTimeout(() => {
+                            if (successMsg.parentNode) {
+                                successMsg.parentNode.removeChild(successMsg);
+                            }
+                        }, 3000);
+                    }
+                } else {
+                    alert('Error converting file: ' + result.error);
+                }
+            })
+            .catch(error => {
+                console.error('Conversion error:', error);
+                conversionStatus.style.display = 'none';
+                alert('File conversion failed: ' + error.message);
+            });
+        }
+
+        function directFileUpload() {
+            console.log('=== SIMPLE DIRECT UPLOAD ===');
+            const fileInput = document.getElementById('documentFile');
+            const resultLanguage = document.getElementById('resultLanguageSelector').value;
+            
+            if (!fileInput || !fileInput.files || fileInput.files.length === 0) {
+                alert('Please select a file first');
+                return;
+            }
+            
+            const file = fileInput.files[0];
+            console.log('Selected file:', file.name);
+            console.log('File size:', file.size);
+            console.log('File type:', file.type);
+            
+            const formData = new FormData();
+            formData.append('file', file);
+            formData.append('language', resultLanguage);
+            
+            console.log('Sending FormData...');
+            fetch('/api/document_simplifier', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(result => {
+                console.log('Server response:', result);
+                if (result.success) {
+                    displayResponse(result);
+                } else {
+                    alert('Error: ' + result.error);
+                }
+            })
+            .catch(error => {
+                console.error('Upload error:', error);
+                alert('Upload failed: ' + error.message);
+            });
+        }
+
+        function testFileUpload() {
+            console.log('=== DEBUG FILE UPLOAD ===');
+            const fileInput = document.getElementById('documentFile');
+            const fileUploadArea = document.getElementById('fileUploadArea');
+            const resultLanguage = document.getElementById('resultLanguageSelector').value;
+            
+            console.log('File Input Element:', fileInput);
+            console.log('File Upload Area:', fileUploadArea);
+            console.log('File Upload Area Display:', fileUploadArea ? fileUploadArea.style.display : 'null');
+            console.log('Files:', fileInput ? fileInput.files : 'null');
+            console.log('Files Length:', fileInput ? fileInput.files.length : 'null');
+            console.log('Result Language:', resultLanguage);
+            
+            if (fileInput && fileInput.files && fileInput.files.length > 0) {
+                const formData = new FormData();
+                formData.append('file', fileInput.files[0]);
+                formData.append('language', resultLanguage);
+                console.log('Creating FormData with file:', fileInput.files[0].name);
+                console.log('FormData entries:');
+                for (let [key, value] of formData.entries()) {
+                    console.log(key, value);
+                }
+                uploadFile(formData);
+            } else {
+                alert('No file selected for debug test');
+            }
+        }
+
+        function selectMode(mode) {
+            currentMode = mode;
+            
+            // Hide all input sections
+            document.querySelectorAll('.input-section').forEach(el => el.style.display = 'none');
+            
+            // Show input area and specific section
+            document.getElementById('inputArea').style.display = 'block';
+            document.getElementById(mode + '_input').style.display = 'block';
+            
+            // Update title
+            const titles = {
+                'legal_advice': 'Legal Advice Mode',
+                'ipc_predictor': 'IPC Section Predictor Mode',
+                'judgment_summarizer': 'Judgment Summarizer Mode',
+                'document_simplifier': 'Legal Document Simplifier Mode'
+            };
+            document.getElementById('modeTitle').textContent = titles[mode];
+            
+            // For document simplifier, show file upload by default
+            if (mode === 'document_simplifier') {
+                showFileUpload();
+            }
+            
+            // Scroll to input area
+            document.getElementById('inputArea').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showFileUpload() {
+            document.getElementById('fileUploadArea').style.display = 'block';
+            document.getElementById('textInputArea').style.display = 'none';
+        }
+
+        function showTextInput() {
+            document.getElementById('fileUploadArea').style.display = 'none';
+            document.getElementById('textInputArea').style.display = 'block';
+        }
+
+        async function submitRequest() {
+            let data = {};
+            let endpoint = '';
+            
+            console.log('submitRequest called - currentMode:', currentMode);
+            
+            // Get selected language
+            const selectedLang = document.getElementById('languageSelector').value;
+            data.language = selectedLang;
+            
+            // Prepare data based on mode
+            let hasFileUpload = false;
+            
+            switch(currentMode) {
+                case 'legal_advice':
+                    data.issue = document.getElementById('legalIssue').value;
+                    data.language = document.getElementById('resultLanguageSelector_legal').value;
+                    endpoint = '/api/legal_advice';
+                    break;
+                case 'ipc_predictor':
+                    data.facts = document.getElementById('crimeFacts').value;
+                    data.language = document.getElementById('resultLanguageSelector_ipc').value;
+                    endpoint = '/api/ipc_predictor';
+                    break;
+                case 'judgment_summarizer':
+                    data.judgment = document.getElementById('judgmentText').value;
+                    data.language = document.getElementById('resultLanguageSelector_judgment').value;
+                    endpoint = '/api/judgment_summarizer';
+                    break;
+                case 'document_simplifier':
+                    const fileInput = document.getElementById('documentFile');
+                    const resultLanguage = document.getElementById('resultLanguageSelector').value;
+                    
+                    console.log('Document Helper - File Input:', fileInput);
+                    console.log('Document Helper - Files:', fileInput ? fileInput.files : 'fileInput null');
+                    
+                    // Check if file is selected
+                    if (fileInput && fileInput.files && fileInput.files.length > 0) {
+                        // Handle file upload
+                        hasFileUpload = true;
+                        const formData = new FormData();
+                        formData.append('file', fileInput.files[0]);
+                        formData.append('language', resultLanguage);
+                        console.log('Uploading file:', fileInput.files[0].name, 'Language:', resultLanguage);
+                        await uploadFile(formData);
+                        return;
+                    } else {
+                        // Check text input area
+                        const textArea = document.getElementById('documentText');
+                        const textInputArea = document.getElementById('textInputArea');
+                        
+                        console.log('Text Area:', textArea);
+                        console.log('Text Input Area Visible:', textInputArea ? textInputArea.style.display : 'textInputArea null');
+                        console.log('Text Area Value:', textArea ? textArea.value : 'textarea null');
+                        
+                        if (textInputArea && textInputArea.style.display !== 'none' && textArea && textArea.value.trim()) {
+                            data.document = textArea.value;
+                            data.language = resultLanguage;
+                            console.log('Using text input - Document length:', data.document.length);
+                        } else if (textInputArea && textInputArea.style.display !== 'none' && textArea && !textArea.value.trim()) {
+                            alert('Please enter document text in the text area');
+                            return;
+                        } else {
+                            alert('Please select a file to upload OR click "Paste Text" and enter document text');
+                            return;
+                        }
+                    }
+                    endpoint = '/api/document_simplifier';
+                    break;
+                default:
+                    alert('Please select a mode first');
+                    return;
+            }
+            
+            console.log('Final data object:', data);
+            console.log('Endpoint:', endpoint);
+            
+            // Validate input (skip if file upload)
+            if (!hasFileUpload && currentMode !== 'document_simplifier' && !data.issue && !data.facts && !data.judgment) {
+                alert('Please provide the required information');
+                return;
+            }
+            
+            // For document_simplifier mode, validation is already done above
+            if (currentMode === 'document_simplifier' && !hasFileUpload && !data.document) {
+                // This case should have been handled above, but double-check
+                return;
+            }
+            
+            // Show loading
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('responseArea').style.display = 'none';
+            
+            try {
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    displayResponse(result);
+                } else {
+                    alert('Error: ' + result.error);
+                }
+            } catch (error) {
+                alert('Network error: ' + error.message);
+            } finally {
+                document.getElementById('loading').style.display = 'none';
+            }
+        }
+
+        async function uploadFile(formData) {
+            console.log('Uploading file...', formData);
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('responseArea').style.display = 'none';
+            
+            try {
+                const response = await fetch('/api/document_simplifier', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                console.log('Response status:', response.status);
+                const result = await response.json();
+                console.log('Response data:', result);
+                
+                if (result.success) {
+                    displayResponse(result);
+                } else {
+                    alert('Error: ' + result.error);
+                }
+            } catch (error) {
+                console.error('Upload error:', error);
+                alert('Upload error: ' + error.message);
+            } finally {
+                document.getElementById('loading').style.display = 'none';
+            }
+        }
+
+        function displayResponse(result) {
+            document.getElementById('responseArea').style.display = 'block';
+            document.getElementById('responseContent').innerHTML = result.response.replace(/\n/g, '<br>');
+            
+            // Add additional info if available
+            let additionalInfo = '';
+            if (result.sections && result.sections.length > 0) {
+                additionalInfo += `<div class="bg-blue-50 p-3 rounded-lg mt-4"><strong>Relevant Sections:</strong> ${result.sections.join(', ')}</div>`;
+            }
+            if (result.remedies && result.remedies.length > 0) {
+                additionalInfo += `<div class="bg-green-50 p-3 rounded-lg mt-4"><strong>Available Remedies:</strong> ${result.remedies.join(', ')}</div>`;
+            }
+            document.getElementById('additionalInfo').innerHTML = additionalInfo;
+            
+            // Scroll to response
+            document.getElementById('responseArea').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Simple Text-to-Speech Function with Real Language Support
+        function speakResponse() {
+            const responseText = document.getElementById('responseContent').innerText;
+            
+            // Get current mode and selected language
+            let selectedLanguage = 'en'; // default
+            
+            if (currentMode === 'legal_advice') {
+                selectedLanguage = document.getElementById('resultLanguageSelector_legal').value;
+            } else if (currentMode === 'ipc_predictor') {
+                selectedLanguage = document.getElementById('resultLanguageSelector_ipc').value;
+            } else if (currentMode === 'judgment_summarizer') {
+                selectedLanguage = document.getElementById('resultLanguageSelector_judgment').value;
+            } else if (currentMode === 'document_simplifier') {
+                selectedLanguage = document.getElementById('resultLanguageSelector').value;
+            }
+            
+            // Check language support
+            const supportedLanguages = {
+                'en': { name: 'English', supported: true, quality: 'Excellent' },
+                'hi': { name: 'Hindi', supported: false, quality: 'Limited' },
+                'bn': { name: 'Bengali', supported: false, quality: 'Limited' },
+                'ta': { name: 'Tamil', supported: false, quality: 'Limited' },
+                'te': { name: 'Telugu', supported: false, quality: 'Limited' },
+                'mr': { name: 'Marathi', supported: false, quality: 'Limited' },
+                'gu': { name: 'Gujarati', supported: false, quality: 'Limited' },
+                'kn': { name: 'Kannada', supported: false, quality: 'Limited' },
+                'ml': { name: 'Malayalam', supported: false, quality: 'Limited' },
+                'pa': { name: 'Punjabi', supported: false, quality: 'Limited' },
+                'ur': { name: 'Urdu', supported: false, quality: 'Limited' }
+            };
+            
+            const langInfo = supportedLanguages[selectedLanguage];
+            
+            // Show speaking indicator
+            const speakBtn = document.querySelector('button[onclick="speakResponse()"]');
+            const originalText = speakBtn.innerHTML;
+            speakBtn.innerHTML = '<i class="fas fa-stop mr-1"></i>Stop';
+            speakBtn.onclick = stopSpeaking;
+            
+            if ('speechSynthesis' in window) {
+                // Cancel any ongoing speech
+                window.speechSynthesis.cancel();
+                
+                if (langInfo.supported) {
+                    // Create speech utterance for supported languages
+                    const utterance = new SpeechSynthesisUtterance(responseText);
+                    utterance.lang = selectedLanguage === 'en' ? 'en-US' : selectedLanguage + '-IN';
+                    utterance.rate = 0.8;
+                    utterance.pitch = 1.0;
+                    utterance.volume = 1.0;
+                    
+                    utterance.onend = function() {
+                        speakBtn.innerHTML = originalText;
+                        speakBtn.onclick = speakResponse;
+                    };
+                    
+                    window.speechSynthesis.speak(utterance);
+                    
+                } else {
+                    // Show message for unsupported languages
+                    alert(`⚠️ Text-to-speech for ${langInfo.name} is not fully supported in browsers.\n\n` +
+                          `Current support: ${langInfo.quality}\n\n` +
+                          `💡 Recommendation: Use English for voice output, or use the copy button to share text with someone who can read ${langInfo.name}.`);
+                    
+                    speakBtn.innerHTML = originalText;
+                    speakBtn.onclick = speakResponse;
+                }
+                
+            } else {
+                alert('Text-to-speech is not supported in your browser. Please try Chrome, Edge, or Safari.');
+                speakBtn.innerHTML = originalText;
+                speakBtn.onclick = speakResponse;
+            }
+        }
+        
+        function stopSpeaking() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            
+            const speakBtn = document.querySelector('button[onclick="stopSpeaking()"]');
+            if (speakBtn) {
+                speakBtn.innerHTML = '<i class="fas fa-volume-up mr-1"></i>Speak';
+                speakBtn.onclick = speakResponse;
+            }
+        }
+
+        function resetForm() {
+            document.getElementById('inputArea').style.display = 'none';
+            document.getElementById('responseArea').style.display = 'none';
+            document.querySelectorAll('textarea').forEach(el => el.value = '');
+            document.querySelectorAll('input[type="file"]').forEach(el => el.value = '');
+            currentMode = null;
+        }
+
+        function copyResponse() {
+            const content = document.getElementById('responseContent').innerText;
+            navigator.clipboard.writeText(content).then(() => {
+                alert('Response copied to clipboard!');
+            });
+        }
+
+        function speakResponse() {
+            const content = document.getElementById('responseContent').innerText;
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(content);
+                utterance.rate = 0.9;
+                speechSynthesis.speak(utterance);
+            } else {
+                alert('Text-to-speech not supported in your browser');
+            }
+        }
+    </script>
+</body>
+</html>
