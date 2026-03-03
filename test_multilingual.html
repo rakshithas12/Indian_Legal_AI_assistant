@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Multilingual Test</title>
+</head>
+<body>
+    <h1>Testing Multilingual Feature</h1>
+    
+    <h2>Test Hindi Translation</h2>
+    <button onclick="testHindi()">Test Hindi Legal Advice</button>
+    <div id="hindiResult"></div>
+    
+    <h2>Test Tamil Translation</h2>
+    <button onclick="testTamil()">Test Tamil Legal Advice</button>
+    <div id="tamilResult"></div>
+    
+    <script>
+        async function testHindi() {
+            try {
+                const response = await fetch('http://localhost:8080/api/legal_advice', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        issue: 'मेरा मकान मालिक मेरा सिक्योरिटी डिपॉजिट वापस नहीं कर रहा है',
+                        language: 'hi'
+                    })
+                });
+                
+                const data = await response.json();
+                document.getElementById('hindiResult').innerHTML = 
+                    '<h3>Response:</h3><p>' + data.response + '</p>' +
+                    '<h4>Sections:</h4><p>' + data.sections.join(', ') + '</p>' +
+                    '<h4>Remedies:</h4><p>' + data.remedies.join(', ') + '</p>';
+            } catch (error) {
+                document.getElementById('hindiResult').innerHTML = 'Error: ' + error.message;
+            }
+        }
+        
+        async function testTamil() {
+            try {
+                const response = await fetch('http://localhost:8080/api/legal_advice', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        issue: 'என் வீட்டு உரிமையாளர் எனது பாதுகாப்பு டெபாசிட்டைத் திருப்பித் தரவில்லை',
+                        language: 'ta'
+                    })
+                });
+                
+                const data = await response.json();
+                document.getElementById('tamilResult').innerHTML = 
+                    '<h3>Response:</h3><p>' + data.response + '</p>' +
+                    '<h4>Sections:</h4><p>' + data.sections.join(', ') + '</p>' +
+                    '<h4>Remedies:</h4><p>' + data.remedies.join(', ') + '</p>';
+            } catch (error) {
+                document.getElementById('tamilResult').innerHTML = 'Error: ' + error.message;
+            }
+        }
+    </script>
+</body>
+</html>

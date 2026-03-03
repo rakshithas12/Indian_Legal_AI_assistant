@@ -1,0 +1,66 @@
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Environment Variables
+.env
+.env.local
+.env.*.local
+.env.example
+
+# Uploads and User Data
+uploads/
+*.pdf
+*.docx
+*.txt
+!requirements.txt
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Large Files
+*.zip
+*.tar.gz
+poppler.zip
+poppler-23.07.0/
+
+# Test Files
+test_*.py
+*_test.py
+
+# Windows specific
+start_app.bat

@@ -1,0 +1,41 @@
+# Indian Legal AI Assistant - Dependencies
+# Core Python libraries (no external dependencies required for basic functionality)
+
+# Web framework:
+Flask==2.3.3
+
+# OpenAI API for enhanced legal advice:
+openai==1.30.1
+
+# File processing dependencies:
+PyPDF2==3.0.1
+python-docx==0.8.11
+pdfplumber==0.9.0
+pytesseract==0.3.10
+pdf2image==1.16.3
+Pillow==10.0.1
+
+# Text-to-speech for voice output:
+pyttsx3==2.90
+
+# File upload handling:
+Werkzeug==2.3.7
+
+# Speech recognition for voice input:
+SpeechRecognition==3.10.0
+
+# Optional dependencies for enhanced features:
+# nltk==3.8.1
+# spacy==3.7.2
+# textblob==0.17.1
+
+# For web interface improvements:
+# streamlit==1.28.1
+
+# For data handling:
+# pandas==2.1.1
+# openpyxl==3.1.2
+
+# Note: Core functionality works with Python standard library
+# Install all dependencies for web interface with AI:
+# pip install Flask openai PyPDF2 python-docx pdfplumber pytesseract pdf2image Pillow pyttsx3 Werkzeug SpeechRecognition
